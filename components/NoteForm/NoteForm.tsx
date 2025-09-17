@@ -2,7 +2,7 @@ import { ErrorMessage, Field, Form, Formik, FormikHelpers } from "formik";
 import css from "./NoteForm.module.css";
 import * as Yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { NoteTags } from "../../types/notes";
+import { NoteTags } from "../../types/note";
 import { createNote } from "../../lib/api";
 import toast from "react-hot-toast";
 
