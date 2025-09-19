@@ -44,20 +44,19 @@ const NoteForm = ({ onClose }: NoteFormProps) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["noteHubKey"] });
       toast.success("Success! Your note has been added.");
+      onClose();
     },
   });
-
-  const handleCreateNote = (note: NoteFormValuesProps) => {
-    mutationPost.mutate(note);
-  };
 
   const handleSubmit = (
     values: NoteFormValuesProps,
     actions: FormikHelpers<NoteFormValuesProps>,
   ) => {
-    handleCreateNote(values);
-    actions.resetForm();
-    onClose();
+    mutationPost.mutate(values, {
+      onSuccess: () => {
+        actions.resetForm();
+      },
+    });
   };
 
   return (
